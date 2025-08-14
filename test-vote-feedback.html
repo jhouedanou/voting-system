@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Feedback Vote - Système de Vote</title>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .test-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .test-button {
+            background: #1976d2;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 4px;
+            cursor: pointer;
+            margin: 10px;
+            font-size: 16px;
+        }
+        .test-button:hover {
+            background: #1565c0;
+        }
+        .test-button:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+        }
+        .candidate-card {
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 16px;
+            margin: 16px 0;
+            background: white;
+            transition: all 0.3s ease;
+        }
+        .candidate-card:hover {
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+        .candidate-image {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-right: 16px;
+        }
+        .candidate-info {
+            display: flex;
+            align-items: center;
+        }
+        .vote-btn {
+            background: #4CAF50;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        .vote-btn:hover {
+            background: #45a049;
+        }
+        .vote-btn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+        }
+        .vote-btn.voted {
+            background: #2196F3;
+        }
+        .test-result {
+            margin: 10px 0;
+            padding: 10px;
+            border-radius: 4px;
+        }
+        .success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        .error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        .info {
+            background: #d1ecf1;
+            color: #0c5460;
+            border: 1px solid #bee5eb;
+        }
+    </style>
+</head>
+<body>
+    <div class="test-container">
+        <h1>🧪 Test Feedback Vote - Système de Vote</h1>
+        
+        <div id="test-results">
+            <div class="test-result info">
+                <strong>Test en cours...</strong> Vérification du feedback visuel du vote
+            </div>
+        </div>
+        
+        <h2>Tests de feedback visuel</h2>
+        
+        <button class="test-button" onclick="testMessageSystem()">
+            Tester les messages
+        </button>
+        
+        <button class="test-button" onclick="testVoteAnimation()">
+            Tester l'animation de vote
+        </button>
+        
+        <button class="test-button" onclick="testConfettiEffect()">
+            Tester l'effet confettis
+        </button>
+        
+        <button class="test-button" onclick="testImageHandling()">
+            Tester la gestion d'images
+        </button>
+        
+        <h2>Simulation de candidat</h2>
+        
+        <div class="candidate-card" data-candidate-id="1">
+            <div class="candidate-info">
+                <img src="https://via.placeholder.com/80x80/FF9800/FFFFFF?text=C" alt="Candidat Test" class="candidate-image" onerror="this.src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iODAiIGhlaWdodD0iODAiIHZpZXdCb3g9IjAgMCA4MCA4MCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHJlY3Qgd2lkdGg9IjgwIiBoZWlnaHQ9IjgwIiBmaWxsPSIjRkY5ODAwIi8+Cjx0ZXh0IHg9IjQwIiB5PSI0NCIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjI0IiBmaWxsPSJ3aGl0ZSIgdGV4dC1hbmNob3I9Im1pZGRsZSI+QzwvdGV4dD4KPC9zdmc+'">
+                <div>
+                    <h3>Candidat Test</h3>
+                    <p>Catégorie: Test</p>
+                    <p>Votes: <span class="vote-count">0</span></p>
+                    <button class="vote-btn" onclick="simulateVote(this)">Voter</button>
+                </div>
+            </div>
+        </div>
+        
+        <h2>Logs de test</h2>
+        <div id="test-logs" style="background: #f8f9fa; padding: 10px; border-radius: 4px; font-family: monospace; font-size: 12px; max-height: 200px; overflow-y: auto;"></div>
+    </div>
+
+    <script>
+        // Configuration des animations (copie du fichier original)
+        const ANIMATION_CONFIG = {
+            duration: {
+                fast: 200,
+                medium: 300,
+                slow: 500,
+                extra: 800
+            }
+        };
+
+        // Fonction de log pour les tests
+        function logTest(message, type = 'info') {
+            const logs = document.getElementById('test-logs');
+            const timestamp = new Date().toLocaleTimeString();
+            const logEntry = document.createElement('div');
+            logEntry.innerHTML = `[${timestamp}] ${message}`;
+            logEntry.style.color = type === 'error' ? '#dc3545' : type === 'success' ? '#28a745' : '#6c757d';
+            logs.appendChild(logEntry);
+            logs.scrollTop = logs.scrollHeight;
+        }
+
+        // Test du système de messages
+        function testMessageSystem() {
+            logTest('📢 Test du système de messages...');
+            
+            // Test message de succès
+            setTimeout(() => {
+                showAnimatedMessage('success', 'Vote enregistré avec succès ! 🎉');
+                logTest('✅ Message de succès affiché', 'success');
+            }, 500);
+            
+            // Test message d'erreur
+            setTimeout(() => {
+                showAnimatedMessage('error', 'Erreur lors du vote');
+                logTest('❌ Message d\'erreur affiché', 'error');
+            }, 2000);
+            
+            // Test message d'information
+            setTimeout(() => {
+                showAnimatedMessage('info', 'Information importante');
+                logTest('ℹ️ Message d\'information affiché', 'info');
+            }, 3500);
+        }
+
+        // Test de l'animation de vote
+        function testVoteAnimation() {
+            logTest('🎬 Test de l\'animation de vote...');
+            
+            const $card = $('.candidate-card');
+            const $btn = $card.find('.vote-btn');
+            
+            // Désactiver le bouton
+            $btn.prop('disabled', true).text('Vote en cours...');
+            
+            // Simuler le chargement
+            setTimeout(() => {
+                // Animation de succès
+                $card.css({
+                    transform: 'scale(1.05)',
+                    boxShadow: '0 10px 30px rgba(25, 118, 210, 0.3)',
+                    border: '3px solid #4CAF50'
+                });
+                
+                // Mettre à jour le compteur
+                $card.find('.vote-count').text('1');
+                
+                // Changer le bouton
+                $btn.prop('disabled', true).text('Voté').addClass('voted');
+                
+                logTest('✅ Animation de vote terminée', 'success');
+                
+                // Retour à la normale
+                setTimeout(() => {
+                    $card.css({
+                        transform: 'scale(1)',
+                        boxShadow: '0 4px 20px rgba(0,0,0,0.1)'
+                    });
+                }, 1000);
+            }, 1000);
+        }
+
+        // Test de l'effet confettis
+        function testConfettiEffect() {
+            logTest('🎊 Test de l\'effet confettis...');
+            
+            const colors = ['#1976d2', '#ff9800', '#4caf50', '#f44336', '#9c27b0'];
+            const $container = $('body');
+            
+            for (let i = 0; i < 20; i++) {
+                const $confetti = $('<div></div>');
+                const color = colors[Math.floor(Math.random() * colors.length)];
+                const size = Math.random() * 8 + 4;
+                const x = Math.random() * window.innerWidth;
+                const y = Math.random() * window.innerHeight;
+                
+                $confetti.css({
+                    position: 'fixed',
+                    left: window.innerWidth / 2 + 'px',
+                    top: window.innerHeight / 2 + 'px',
+                    width: size + 'px',
+                    height: size + 'px',
+                    backgroundColor: color,
+                    borderRadius: '50%',
+                    pointerEvents: 'none',
+                    zIndex: 10000
+                });
+                
+                $container.append($confetti);
+                
+                $confetti.animate({
+                    left: x + 'px',
+                    top: y + 'px',
+                    opacity: 0
+                }, {
+                    duration: 1500,
+                    easing: 'easeOutCubic',
+                    complete: function() {
+                        $(this).remove();
+                    }
+                });
+            }
+            
+            logTest('✅ Effet confettis créé', 'success');
+        }
+
+        // Test de la gestion d'images
+        function testImageHandling() {
+            logTest('🖼️ Test de la gestion d\'images...');
+            
+            const testImages = [
+                'https://via.placeholder.com/80x80/FF0000/FFFFFF?text=1',
+                'https://via.placeholder.com/80x80/00FF00/FFFFFF?text=2',
+                'https://invalid-url-that-will-fail.com/image.jpg'
+            ];
+            
+            testImages.forEach((src, index) => {
+                const $img = $(`<img src="${src}" style="width: 40px; height: 40px; margin: 5px;" onerror="this.src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAiIGhlaWdodD0iNDAiIHZpZXdCb3g9IjAgMCA0MCA0MCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHJlY3Qgd2lkdGg9IjQwIiBoZWlnaHQ9IjQwIiBmaWxsPSIjRkY5ODAwIi8+Cjx0ZXh0IHg9IjIwIiB5PSIyNCIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjEyIiBmaWxsPSJ3aGl0ZSIgdGV4dC1hbmNob3I9Im1pZGRsZSI+RjwvdGV4dD4KPC9zdmc+'">`);
+                $('body').append($img);
+            });
+            
+            logTest('✅ Test d\'images créé (la 3ème devrait échouer et utiliser l\'image par défaut)', 'success');
+        }
+
+        // Simulation de vote
+        function simulateVote(button) {
+            const $btn = $(button);
+            const $card = $btn.closest('.candidate-card');
+            
+            logTest('🗳️ Simulation de vote...');
+            
+            // Désactiver le bouton
+            $btn.prop('disabled', true).text('Vote en cours...');
+            
+            // Simuler le processus de vote
+            setTimeout(() => {
+                // Animation de succès
+                $card.css({
+                    transform: 'scale(1.05)',
+                    boxShadow: '0 10px 30px rgba(25, 118, 210, 0.3)',
+                    border: '3px solid #4CAF50'
+                });
+                
+                // Mettre à jour le compteur
+                const currentVotes = parseInt($card.find('.vote-count').text());
+                $card.find('.vote-count').text(currentVotes + 1);
+                
+                // Changer le bouton
+                $btn.prop('disabled', true).text('Voté').addClass('voted');
+                
+                // Afficher le message de succès
+                showAnimatedMessage('success', 'Vote simulé avec succès ! 🎉');
+                
+                logTest('✅ Vote simulé terminé', 'success');
+                
+                // Retour à la normale
+                setTimeout(() => {
+                    $card.css({
+                        transform: 'scale(1)',
+                        boxShadow: '0 4px 20px rgba(0,0,0,0.1)'
+                    });
+                }, 1000);
+            }, 1500);
+        }
+
+        // Fonction de message animé (copie du fichier original)
+        function showAnimatedMessage(type, message) {
+            const $message = $(`
+                <div class="voting-message ${type}" style="opacity: 0; transform: translateY(-20px); position: fixed; top: 20px; right: 20px; z-index: 10000; max-width: 400px; padding: 16px; border-radius: 8px; box-shadow: 0 4px 20px rgba(0,0,0,0.15);">
+                    <div style="display: flex; align-items: center; gap: 12px;">
+                        <div class="message-icon" style="font-size: 24px;">
+                            ${type === 'success' ? '✅' : type === 'error' ? '❌' : type === 'warning' ? '⚠️' : 'ℹ️'}
+                        </div>
+                        <div class="message-content">
+                            <div style="font-weight: 600; margin-bottom: 4px;">
+                                ${type === 'success' ? 'Succès' : type === 'error' ? 'Erreur' : type === 'warning' ? 'Attention' : 'Information'}
+                            </div>
+                            <div>${message}</div>
+                        </div>
+                        <button type="button" class="close-message" style="background: none; border: none; font-size: 20px; cursor: pointer; color: inherit; opacity: 0.7;">&times;</button>
+                    </div>
+                </div>
+            `);
+            
+            // Supprimer les anciens messages
+            $('.voting-message').remove();
+            
+            // Ajouter le nouveau message
+            $('body').append($message);
+            
+            // Animer l'apparition
+            $message.animate({
+                opacity: 1
+            }, {
+                duration: 300,
+                step: function(now) {
+                    const translateY = -20 + (20 * now);
+                    $(this).css('transform', `translateY(${translateY}px)`);
+                }
+            });
+            
+            // Auto-fermeture
+            setTimeout(() => {
+                $message.animate({
+                    opacity: 0
+                }, {
+                    duration: 300,
+                    step: function(now) {
+                        const translateY = -20 * (1 - now);
+                        $(this).css('transform', `translateY(${translateY}px)`);
+                    },
+                    complete: function() {
+                        $(this).remove();
+                    }
+                });
+            }, 4000);
+            
+            // Fermer manuellement
+            $message.find('.close-message').on('click', function() {
+                const $msg = $(this).closest('.voting-message');
+                $msg.animate({
+                    opacity: 0
+                }, {
+                    duration: 200,
+                    complete: function() {
+                        $(this).remove();
+                    }
+                });
+            });
+            
+            // Styles CSS
+            if (!$('#voting-message-styles').length) {
+                $('head').append(`
+                    <style id="voting-message-styles">
+                    .voting-message.success {
+                        background: linear-gradient(135deg, #4CAF50, #45a049);
+                        color: white;
+                    }
+                    .voting-message.error {
+                        background: linear-gradient(135deg, #f44336, #d32f2f);
+                        color: white;
+                    }
+                    .voting-message.warning {
+                        background: linear-gradient(135deg, #ff9800, #f57c00);
+                        color: white;
+                    }
+                    .voting-message.info {
+                        background: linear-gradient(135deg, #2196F3, #1976D2);
+                        color: white;
+                    }
+                    .close-message:hover {
+                        opacity: 1 !important;
+                    }
+                    </style>
+                `);
+            }
+        }
+
+        // Test automatique au chargement
+        $(document).ready(function() {
+            logTest('🚀 Page de test chargée, prêt pour les tests...');
+            
+            const result = document.getElementById('test-results');
+            result.innerHTML = `
+                <div class="test-result success">
+                    <strong>✅ Système prêt !</strong> Tous les tests peuvent être exécutés
+                </div>
+            `;
+        });
+    </script>
+</body>
+</html> 

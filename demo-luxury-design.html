@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Démonstration - Design Luxueux Awards Digital & Presse Numérique</title>
+    <link rel="stylesheet" href="assets/css/frontend-luxury.css">
+    <style>
+        body {
+            margin: 0;
+            padding: 20px;
+            background: linear-gradient(135deg, #0f0f0f 0%, #1a1a1a 100%);
+            min-height: 100vh;
+            font-family: 'Montserrat', sans-serif;
+        }
+        
+        .demo-header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 40px;
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.1) 0%, transparent 100%);
+            border-radius: 24px;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+        }
+        
+        .demo-header h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            font-weight: 700;
+            color: #D4AF37;
+            margin: 0 0 16px 0;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+        
+        .demo-header p {
+            color: #e0e0e0;
+            font-size: 1.2rem;
+            margin: 0;
+        }
+        
+        .demo-section {
+            margin-bottom: 60px;
+        }
+        
+        .demo-section h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            font-weight: 600;
+            color: #D4AF37;
+            margin: 0 0 32px 0;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="demo-header">
+        <h1>Awards Digital & Presse Numérique</h1>
+        <p>Démonstration du Design Luxueux - 4ème Édition</p>
+    </div>
+
+    <!-- Section Catégories -->
+    <div class="demo-section">
+        <h2>Catégories de Vote</h2>
+        <div class="voting-system luxury-design">
+            <div class="voting-categories-grid">
+                <!-- Catégorie 1 -->
+                <div class="voting-category-card">
+                    <div class="category-image">
+                        <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=400&h=200&fit=crop" alt="Digital Innovation">
+                    </div>
+                    <div class="category-content">
+                        <h3>Innovation Digitale</h3>
+                        <p>Récompense les projets les plus innovants dans le domaine du numérique et de la technologie.</p>
+                        <div class="category-meta">
+                            <span class="category-status active">Actif</span>
+                            <span class="candidates-count">12 candidats</span>
+                        </div>
+                        <a href="#" class="category-link">Voir les candidats</a>
+                    </div>
+                </div>
+
+                <!-- Catégorie 2 -->
+                <div class="voting-category-card">
+                    <div class="category-image">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&h=200&fit=crop" alt="Digital Press">
+                    </div>
+                    <div class="category-content">
+                        <h3>Presse Numérique</h3>
+                        <p>Excellence dans le journalisme digital et les médias en ligne.</p>
+                        <div class="category-meta">
+                            <span class="category-status active">Actif</span>
+                            <span class="candidates-count">8 candidats</span>
+                        </div>
+                        <a href="#" class="category-link">Voir les candidats</a>
+                    </div>
+                </div>
+
+                <!-- Catégorie 3 -->
+                <div class="voting-category-card">
+                    <div class="category-image">
+                        <img src="https://images.unsplash.com/photo-1551434678-e076c223a692?w=400&h=200&fit=crop" alt="Digital Marketing">
+                    </div>
+                    <div class="category-content">
+                        <h3>Marketing Digital</h3>
+                        <p>Stratégies marketing innovantes et campagnes digitales exceptionnelles.</p>
+                        <div class="category-meta">
+                            <span class="category-status future">À venir</span>
+                            <span class="candidates-count">15 candidats</span>
+                        </div>
+                        <a href="#" class="category-link">Voir les candidats</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Section Candidats -->
+    <div class="demo-section">
+        <h2>Candidats - Innovation Digitale</h2>
+        <div class="voting-system luxury-design">
+            <div class="voting-category-header">
+                <h2>Innovation Digitale</h2>
+                <p>Votez pour votre candidat préféré</p>
+                <div class="category-info">
+                    <span class="voting-period">📅 14 Août 2025</span>
+                    <span class="voted-status">✓ Vous avez voté</span>
+                </div>
+            </div>
+
+            <div class="voting-candidates-grid">
+                <!-- Candidat 1 -->
+                <div class="voting-candidate-card">
+                    <div class="candidate-image">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=300&h=250&fit=crop" alt="Candidat 1">
+                        <div class="voted-badge">Voté</div>
+                    </div>
+                    <div class="candidate-content">
+                        <h3>TechVision Pro</h3>
+                        <div class="candidate-votes">🏆 1,247 votes</div>
+                        <div class="candidate-actions">
+                            <button class="candidate-details-btn">Détails</button>
+                            <button class="vote-btn" disabled>Voté</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Candidat 2 -->
+                <div class="voting-candidate-card">
+                    <div class="candidate-image">
+                        <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=300&h=250&fit=crop" alt="Candidat 2">
+                    </div>
+                    <div class="candidate-content">
+                        <h3>Digital Solutions Plus</h3>
+                        <div class="candidate-votes">🏆 892 votes</div>
+                        <div class="candidate-actions">
+                            <button class="candidate-details-btn">Détails</button>
+                            <button class="vote-btn">🗳️ Voter</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Candidat 3 -->
+                <div class="voting-candidate-card">
+                    <div class="candidate-image">
+                        <img src="https://images.unsplash.com/photo-1551434678-e076c223a692?w=300&h=250&fit=crop" alt="Candidat 3">
+                    </div>
+                    <div class="candidate-content">
+                        <h3>Innovate Africa</h3>
+                        <div class="candidate-votes">🏆 654 votes</div>
+                        <div class="candidate-actions">
+                            <button class="candidate-details-btn">Détails</button>
+                            <button class="vote-btn">🗳️ Voter</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Section Résultats -->
+    <div class="demo-section">
+        <h2>Résultats du Vote</h2>
+        <div class="voting-system luxury-design">
+            <div class="voting-results">
+                <div class="results-category-selector">
+                    <label for="category-select">Sélectionner une catégorie</label>
+                    <select id="category-select">
+                        <option value="innovation">Innovation Digitale</option>
+                        <option value="presse">Presse Numérique</option>
+                        <option value="marketing">Marketing Digital</option>
+                    </select>
+                </div>
+
+                <div class="results-list">
+                    <!-- Résultat 1 -->
+                    <div class="result-item" data-position="1">
+                        <div class="result-position">
+                            <div class="position-number">1</div>
+                        </div>
+                        <div class="result-candidate">
+                            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=60&h=60&fit=crop" alt="TechVision Pro">
+                            <div class="candidate-info">
+                                <h3>TechVision Pro</h3>
+                            </div>
+                        </div>
+                        <div class="vote-stats">
+                            <div class="vote-percentage">35.2%</div>
+                            <div class="result-bar">
+                                <div class="bar-fill" style="width: 35.2%"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Résultat 2 -->
+                    <div class="result-item" data-position="2">
+                        <div class="result-position">
+                            <div class="position-number">2</div>
+                        </div>
+                        <div class="result-candidate">
+                            <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=60&h=60&fit=crop" alt="Digital Solutions Plus">
+                            <div class="candidate-info">
+                                <h3>Digital Solutions Plus</h3>
+                            </div>
+                        </div>
+                        <div class="vote-stats">
+                            <div class="vote-percentage">25.1%</div>
+                            <div class="result-bar">
+                                <div class="bar-fill" style="width: 25.1%"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Résultat 3 -->
+                    <div class="result-item" data-position="3">
+                        <div class="result-position">
+                            <div class="position-number">3</div>
+                        </div>
+                        <div class="result-candidate">
+                            <img src="https://images.unsplash.com/photo-1551434678-e076c223a692?w=60&h=60&fit=crop" alt="Innovate Africa">
+                            <div class="candidate-info">
+                                <h3>Innovate Africa</h3>
+                            </div>
+                        </div>
+                        <div class="vote-stats">
+                            <div class="vote-percentage">18.4%</div>
+                            <div class="result-bar">
+                                <div class="bar-fill" style="width: 18.4%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de démonstration -->
+    <div class="voting-modal" id="demo-modal" style="display: none;">
+        <div class="voting-modal-content">
+            <button class="voting-modal-close" onclick="closeModal()"></button>
+            <div class="candidate-details">
+                <div class="candidate-header">
+                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=120&h=120&fit=crop" alt="TechVision Pro">
+                    <div class="candidate-info">
+                        <h3>TechVision Pro</h3>
+                        <p>Plateforme d'innovation technologique africaine</p>
+                        <div class="vote-count">🏆 1,247 votes</div>
+                    </div>
+                </div>
+
+                <div class="candidate-biography">
+                    <h4>Biographie</h4>
+                    <p>TechVision Pro est une startup innovante spécialisée dans le développement de solutions technologiques adaptées au contexte africain. Notre mission est de démocratiser l'accès aux technologies de pointe tout en respectant les spécificités culturelles et économiques du continent.</p>
+                    <p>Fondée en 2020, notre équipe de 25 experts développe des applications mobiles, des plateformes web et des solutions IoT qui transforment la façon dont les entreprises et les individus interagissent avec la technologie en Afrique.</p>
+                </div>
+
+                <div class="candidate-gallery">
+                    <h4>Galerie</h4>
+                    <div class="gallery-grid">
+                        <div class="gallery-item">
+                            <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=200&h=150&fit=crop" alt="Projet 1">
+                        </div>
+                        <div class="gallery-item">
+                            <img src="https://images.unsplash.com/photo-1551434678-e076c223a692?w=200&h=150&fit=crop" alt="Projet 2">
+                        </div>
+                        <div class="gallery-item">
+                            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200&h=150&fit=crop" alt="Projet 3">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Fonction pour ouvrir le modal
+        function openModal() {
+            document.getElementById('demo-modal').style.display = 'flex';
+        }
+
+        // Fonction pour fermer le modal
+        function closeModal() {
+            document.getElementById('demo-modal').style.display = 'none';
+        }
+
+        // Ajouter des événements aux boutons
+        document.addEventListener('DOMContentLoaded', function() {
+            // Boutons de détails
+            const detailButtons = document.querySelectorAll('.candidate-details-btn');
+            detailButtons.forEach(button => {
+                button.addEventListener('click', openModal);
+            });
+
+            // Boutons de vote
+            const voteButtons = document.querySelectorAll('.vote-btn:not(:disabled)');
+            voteButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    this.textContent = 'Voté';
+                    this.disabled = true;
+                    this.style.background = 'linear-gradient(135deg, #32CD32 0%, #228B22 100%)';
+                    
+                    // Ajouter le badge "Voté"
+                    const card = this.closest('.voting-candidate-card');
+                    const image = card.querySelector('.candidate-image');
+                    const badge = document.createElement('div');
+                    badge.className = 'voted-badge';
+                    badge.textContent = 'Voté';
+                    image.appendChild(badge);
+                });
+            });
+
+            // Fermer le modal en cliquant à l'extérieur
+            document.getElementById('demo-modal').addEventListener('click', function(e) {
+                if (e.target === this) {
+                    closeModal();
+                }
+            });
+        });
+    </script>
+</body>
+</html> 

@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Gestion Modales - Système de Vote</title>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .test-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .test-button {
+            background: #1976d2;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 4px;
+            cursor: pointer;
+            margin: 10px;
+            font-size: 16px;
+        }
+        .test-button:hover {
+            background: #1565c0;
+        }
+        .test-result {
+            margin: 10px 0;
+            padding: 10px;
+            border-radius: 4px;
+        }
+        .success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        .error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        .info {
+            background: #d1ecf1;
+            color: #0c5460;
+            border: 1px solid #bee5eb;
+        }
+        
+        /* Styles des modales de test */
+        .voting-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            backdrop-filter: blur(4px);
+            -webkit-backdrop-filter: blur(4px);
+        }
+        
+        .voting-modal.confirmation-modal {
+            z-index: 1001;
+        }
+        
+        .voting-modal-content {
+            background: white;
+            border-radius: 16px;
+            padding: 32px;
+            max-width: 90%;
+            max-height: 90%;
+            overflow-y: auto;
+            position: relative;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            animation: modalSlideIn 0.3s ease-out;
+        }
+        
+        @keyframes modalSlideIn {
+            from {
+                opacity: 0;
+                transform: scale(0.8) translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+        
+        .confirmation-modal .voting-modal-content {
+            max-width: 500px;
+            text-align: center;
+        }
+        
+        .candidates-modal .voting-modal-content {
+            max-width: 900px;
+            max-height: 85vh;
+        }
+        
+        .details-modal .voting-modal-content {
+            max-width: 700px;
+            max-height: 85vh;
+        }
+        
+        .voting-modal-close {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            width: 32px;
+            height: 32px;
+            background: rgba(0,0,0,0.1);
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            color: #666;
+            transition: all 0.3s ease;
+        }
+        
+        .voting-modal-close:hover {
+            background: rgba(0,0,0,0.2);
+            color: #333;
+        }
+        
+        .voting-modal-close::before {
+            content: '×';
+            font-weight: bold;
+        }
+        
+        body.modal-open {
+            overflow: hidden;
+        }
+        
+        .candidate-card {
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 16px;
+            margin: 8px;
+            background: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .candidate-card:hover {
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+        
+        .candidates-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="test-container">
+        <h1>🧪 Test Gestion Modales - Système de Vote</h1>
+        
+        <div id="test-results">
+            <div class="test-result info">
+                <strong>Test en cours...</strong> Vérification de la gestion des modales
+            </div>
+        </div>
+        
+        <h2>Tests de gestion des modales</h2>
+        
+        <button class="test-button" onclick="testModalStacking()">
+            Tester la superposition des modales
+        </button>
+        
+        <button class="test-button" onclick="testModalClosing()">
+            Tester la fermeture des modales
+        </button>
+        
+        <button class="test-button" onclick="testModalZIndex()">
+            Tester les z-index
+        </button>
+        
+        <button class="test-button" onclick="testVoteFlow()">
+            Tester le flux de vote complet
+        </button>
+        
+        <h2>Logs de test</h2>
+        <div id="test-logs" style="background: #f8f9fa; padding: 10px; border-radius: 4px; font-family: monospace; font-size: 12px; max-height: 200px; overflow-y: auto;"></div>
+    </div>
+
+    <!-- Modales de test -->
+    <div id="candidates-modal" class="voting-modal candidates-modal">
+        <div class="voting-modal-content">
+            <span class="voting-modal-close"></span>
+            <h3>Liste des Candidats</h3>
+            <p>Cette modale simule la liste des candidats d'une catégorie.</p>
+            <div class="candidates-grid">
+                <div class="candidate-card" onclick="selectCandidate(1)">
+                    <h4>Candidat 1</h4>
+                    <p>Catégorie: Test</p>
+                    <button class="test-button">Voter</button>
+                </div>
+                <div class="candidate-card" onclick="selectCandidate(2)">
+                    <h4>Candidat 2</h4>
+                    <p>Catégorie: Test</p>
+                    <button class="test-button">Voter</button>
+                </div>
+                <div class="candidate-card" onclick="selectCandidate(3)">
+                    <h4>Candidat 3</h4>
+                    <p>Catégorie: Test</p>
+                    <button class="test-button">Voter</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="vote-confirmation-modal" class="voting-modal confirmation-modal">
+        <div class="voting-modal-content">
+            <h3>Confirmation de Vote</h3>
+            <div class="confirmation-content">
+                <div class="candidate-preview">
+                    <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjQiIGhlaWdodD0iNjQiIHZpZXdCb3g9IjAgMCA2NCA2NCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiBmaWxsPSIjRkY5ODAwIi8+Cjx0ZXh0IHg9IjMyIiB5PSIzNiIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjE2IiBmaWxsPSJ3aGl0ZSIgdGV4dC1hbmNob3I9Im1pZGRsZSI+QzwvdGV4dD4KPC9zdmc+" alt="Candidat" style="width: 64px; height: 64px; border-radius: 50%;">
+                    <div>
+                        <h4 id="confirm-candidate-name">Candidat Test</h4>
+                        <p>Catégorie: Test</p>
+                    </div>
+                </div>
+                <p>Êtes-vous sûr de vouloir voter pour ce candidat ?</p>
+            </div>
+            <div style="display: flex; gap: 16px; justify-content: center; margin-top: 24px;">
+                <button class="test-button" onclick="confirmVote()">Confirmer</button>
+                <button class="test-button" onclick="closeModal('#vote-confirmation-modal')" style="background: #6c757d;">Annuler</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="details-modal" class="voting-modal details-modal">
+        <div class="voting-modal-content">
+            <span class="voting-modal-close"></span>
+            <h3>Détails du Candidat</h3>
+            <p>Cette modale simule les détails d'un candidat.</p>
+            <div style="display: flex; gap: 16px; justify-content: center; margin-top: 24px;">
+                <button class="test-button" onclick="openConfirmationModal()">Voter pour ce candidat</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Configuration des animations
+        const ANIMATION_CONFIG = {
+            duration: {
+                fast: 200,
+                medium: 300,
+                slow: 500
+            }
+        };
+
+        // Fonction de log pour les tests
+        function logTest(message, type = 'info') {
+            const logs = document.getElementById('test-logs');
+            const timestamp = new Date().toLocaleTimeString();
+            const logEntry = document.createElement('div');
+            logEntry.innerHTML = `[${timestamp}] ${message}`;
+            logEntry.style.color = type === 'error' ? '#dc3545' : type === 'success' ? '#28a745' : '#6c757d';
+            logs.appendChild(logEntry);
+            logs.scrollTop = logs.scrollHeight;
+        }
+
+        // Fonctions de gestion des modales
+        function openModal(modalId) {
+            const $modal = $(modalId);
+            $modal.css('display', 'flex').hide().fadeIn(ANIMATION_CONFIG.duration.medium);
+            $('body').addClass('modal-open');
+            logTest(`🔓 Modale ouverte: ${modalId}`, 'success');
+        }
+
+        function closeModal(modalId) {
+            const $modal = $(modalId);
+            $modal.fadeOut(ANIMATION_CONFIG.duration.fast, function() {
+                $('body').removeClass('modal-open');
+            });
+            logTest(`🔒 Modale fermée: ${modalId}`, 'success');
+        }
+
+        function closeAllModals() {
+            $('.voting-modal:visible').each(function() {
+                $(this).fadeOut(ANIMATION_CONFIG.duration.fast);
+            });
+            $('body').removeClass('modal-open');
+            logTest('🔒 Toutes les modales fermées', 'success');
+        }
+
+        // Test de superposition des modales
+        function testModalStacking() {
+            logTest('🧪 Test de superposition des modales...');
+            
+            // Ouvrir la modale des candidats
+            setTimeout(() => {
+                openModal('#candidates-modal');
+                logTest('📋 Modale candidats ouverte', 'info');
+            }, 500);
+            
+            // Ouvrir la modale de confirmation par-dessus
+            setTimeout(() => {
+                openModal('#vote-confirmation-modal');
+                logTest('🗳️ Modale confirmation ouverte par-dessus', 'info');
+            }, 1500);
+            
+            // Vérifier les z-index
+            setTimeout(() => {
+                const candidatesZIndex = $('#candidates-modal').css('z-index');
+                const confirmationZIndex = $('#vote-confirmation-modal').css('z-index');
+                logTest(`📊 Z-index candidats: ${candidatesZIndex}, confirmation: ${confirmationZIndex}`, 'info');
+                
+                if (parseInt(confirmationZIndex) > parseInt(candidatesZIndex)) {
+                    logTest('✅ La modale de confirmation est bien au-dessus', 'success');
+                } else {
+                    logTest('❌ Problème de z-index', 'error');
+                }
+            }, 2000);
+        }
+
+        // Test de fermeture des modales
+        function testModalClosing() {
+            logTest('🧪 Test de fermeture des modales...');
+            
+            // Ouvrir plusieurs modales
+            openModal('#candidates-modal');
+            setTimeout(() => openModal('#details-modal'), 500);
+            
+            // Fermer toutes les modales
+            setTimeout(() => {
+                closeAllModals();
+                logTest('✅ Test de fermeture terminé', 'success');
+            }, 2000);
+        }
+
+        // Test des z-index
+        function testModalZIndex() {
+            logTest('🧪 Test des z-index...');
+            
+            const modals = [
+                { id: '#candidates-modal', expectedClass: 'candidates-modal' },
+                { id: '#vote-confirmation-modal', expectedClass: 'confirmation-modal' },
+                { id: '#details-modal', expectedClass: 'details-modal' }
+            ];
+            
+            modals.forEach((modal, index) => {
+                setTimeout(() => {
+                    openModal(modal.id);
+                    const $modal = $(modal.id);
+                    const zIndex = $modal.css('z-index');
+                    const hasClass = $modal.hasClass(modal.expectedClass);
+                    
+                    logTest(`📊 ${modal.id}: z-index=${zIndex}, classe=${modal.expectedClass}, présent=${hasClass}`, 'info');
+                    
+                    if (modal.expectedClass === 'confirmation-modal' && parseInt(zIndex) > 1000) {
+                        logTest('✅ Z-index de confirmation correct', 'success');
+                    }
+                }, index * 1000);
+            });
+            
+            // Fermer toutes les modales après le test
+            setTimeout(() => {
+                closeAllModals();
+            }, 4000);
+        }
+
+        // Test du flux de vote complet
+        function testVoteFlow() {
+            logTest('🧪 Test du flux de vote complet...');
+            
+            // 1. Ouvrir la modale des candidats
+            setTimeout(() => {
+                openModal('#candidates-modal');
+                logTest('📋 Étape 1: Modale candidats ouverte', 'info');
+            }, 500);
+            
+            // 2. Simuler la sélection d'un candidat
+            setTimeout(() => {
+                closeModal('#candidates-modal');
+                openModal('#vote-confirmation-modal');
+                logTest('🗳️ Étape 2: Modale confirmation ouverte', 'info');
+            }, 1500);
+            
+            // 3. Simuler la confirmation du vote
+            setTimeout(() => {
+                closeModal('#vote-confirmation-modal');
+                logTest('✅ Étape 3: Vote confirmé, modales fermées', 'success');
+                logTest('🎉 Flux de vote complet terminé avec succès', 'success');
+            }, 2500);
+        }
+
+        // Fonctions utilitaires
+        function selectCandidate(candidateId) {
+            logTest(`👤 Candidat sélectionné: ${candidateId}`, 'info');
+            closeModal('#candidates-modal');
+            openModal('#vote-confirmation-modal');
+        }
+
+        function openConfirmationModal() {
+            closeModal('#details-modal');
+            openModal('#vote-confirmation-modal');
+        }
+
+        function confirmVote() {
+            logTest('✅ Vote confirmé !', 'success');
+            closeModal('#vote-confirmation-modal');
+            
+            // Afficher un message de succès
+            setTimeout(() => {
+                logTest('🎉 Vote enregistré avec succès !', 'success');
+            }, 500);
+        }
+
+        // Initialisation
+        $(document).ready(function() {
+            logTest('🚀 Système de test des modales initialisé');
+            
+            // Gestion des fermetures de modales
+            $('.voting-modal-close').on('click', function() {
+                const $modal = $(this).closest('.voting-modal');
+                closeModal('#' + $modal.attr('id'));
+            });
+            
+            // Fermer en cliquant en dehors
+            $('.voting-modal').on('click', function(e) {
+                if (e.target === this) {
+                    closeModal('#' + $(this).attr('id'));
+                }
+            });
+            
+            // Fermer avec Escape
+            $(document).on('keydown', function(e) {
+                if (e.key === 'Escape') {
+                    closeAllModals();
+                }
+            });
+            
+            const result = document.getElementById('test-results');
+            result.innerHTML = `
+                <div class="test-result success">
+                    <strong>✅ Système prêt !</strong> Tous les tests de modales peuvent être exécutés
+                </div>
+            `;
+        });
+    </script>
+</body>
+</html> 

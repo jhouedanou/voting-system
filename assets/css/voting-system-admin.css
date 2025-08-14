@@ -1,0 +1,129 @@
+/**
+ * Styles d'administration pour le système de vote
+ * Utilise les classes et conventions WordPress
+ */
+
+/* Amélioration des postbox pour le dashboard */
+.voting-dashboard .postbox {
+    margin-bottom: 20px;
+}
+
+.voting-dashboard .postbox .inside {
+    margin: 0;
+    padding: 12px;
+}
+
+/* Amélioration de l'affichage des statistiques */
+.voting-dashboard .count {
+    font-weight: 600;
+    font-size: 16px;
+    color: #0073aa;
+}
+
+.voting-dashboard .dashicons {
+    margin-right: 8px;
+    vertical-align: middle;
+}
+
+/* Espacement des boutons dans les actions rapides */
+.voting-dashboard .button {
+    margin-right: 10px;
+    margin-bottom: 5px;
+}
+
+/* Amélioration des tables */
+.voting-dashboard .wp-list-table th,
+.voting-dashboard .wp-list-table td {
+    vertical-align: middle;
+}
+
+/* Amélioration des formulaires */
+.form-table th {
+    width: 200px;
+}
+
+/* Amélioration de l'affichage des images dans les listes */
+.voting-categories-list .column-image,
+.voting-candidates-list .column-photo {
+    width: 80px;
+}
+
+.voting-categories-list .column-image img,
+.voting-candidates-list .column-photo img {
+    border-radius: 4px;
+    border: 1px solid #ddd;
+}
+
+/* Amélioration des statuts */
+.status-active {
+    color: #46b450;
+    font-weight: 600;
+}
+
+.status-inactive {
+    color: #dc3232;
+    font-weight: 600;
+}
+
+/* Responsive */
+@media screen and (max-width: 782px) {
+    .voting-dashboard .button {
+        margin-right: 5px;
+        margin-bottom: 10px;
+    }
+    
+    .form-table th {
+        width: auto;
+    }
+}
+
+/* Amélioration des notices */
+.voting-notice {
+    margin: 15px 0;
+}
+
+/* Style pour les actions en ligne dans les tables */
+.row-actions {
+    color: #ddd;
+}
+
+.row-actions span:not(:last-child):after {
+    content: ' | ';
+}
+
+.row-actions a {
+    color: #0073aa;
+    text-decoration: none;
+}
+
+.row-actions a:hover {
+    color: #005177;
+}
+
+/* Amélioration des onglets si utilisés */
+.nav-tab-wrapper {
+    margin-bottom: 20px;
+}
+
+/* Style pour les messages de debug */
+.debug-info {
+    background: #f7f7f7;
+    border: 1px solid #ddd;
+    padding: 15px;
+    border-radius: 4px;
+    font-family: Consolas, Monaco, monospace;
+    font-size: 12px;
+    line-height: 1.4;
+}
+
+/* Amélioration des boutons de danger */
+.button-danger {
+    background: #dc3232 !important;
+    border-color: #dc3232 !important;
+    color: #fff !important;
+}
+
+.button-danger:hover {
+    background: #c02d2d !important;
+    border-color: #c02d2d !important;
+}
