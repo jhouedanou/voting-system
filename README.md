@@ -345,26 +345,43 @@ Pour obtenir de l'aide :
 
 ---
 
-**Version** : 2.2.0  
+**Version** : 2.5.0  
 **Dernière mise à jour** : 2024-08-14  
 **Compatibilité WordPress** : 5.0+  
 **Compatibilité PHP** : 7.4+
 
-## 🔒 Mise à jour de Sécurité v2.2.0
+## 🏆 Nouvelle Fonctionnalité v2.5.0 - AWARDS ADPN 2025
 
-Cette version contient des corrections de sécurité critiques :
+### Awards du Digital et de la Presse Numérique 2025
 
-✅ **Vulnérabilités corrigées :**
-- Injection SQL dans la page debug
-- Protection CSRF manquante
-- Exposition d'informations sensibles
-- Validation d'entrée insuffisante
+**Thème :** « Civilisation numérique : bâtir une Afrique souveraine, innovante et solidaire »
 
-✅ **Mesures de sécurité renforcées :**
-- Requêtes SQL préparées (`$wpdb->prepare()`)
-- Nonces WordPress pour tous les formulaires
-- Sanitisation systématique des entrées
-- Contrôles d'accès granulaires (super-admin pour debug)
-- Échappement HTML complet
+✨ **Nouveautés ADPN :**
+- **27 catégories pré-configurées** pour les Awards ADPN 2025
+- **Installation automatique** via l'interface d'administration
+- **Design dédié** aux couleurs ADPN (Orange, Vert, Doré)
+- **Shortcode spécialisé** : `[adpn_awards]`
+- **Prix nominatifs** : Bruno Nabagné Koné, Sandrine Roland
 
-**Score de sécurité :** 9/10 - Plugin sécurisé et prêt pour la production 
+### Catégories ADPN incluses :
+
+**📰 PRESSE NUMÉRIQUE (11 prix)**
+- Prix Médias, Contenu Digital, Fact-checking
+- Vote public pour Créateur de Contenu, Podcast, Influenceur
+
+**💻 DIGITAL (16 prix)**  
+- Innovation, IA & Cybersécurité, Impact Social, Éducation
+- Prix spéciaux Souveraineté Numérique et Initiative Féminine
+
+### Installation ADPN
+1. Mettre à jour vers v2.5.0
+2. Aller dans **Votes & Awards > 🏆 ADPN 2025**
+3. Cliquer sur **« 🚀 Installer ADPN 2025 »**
+
+## 🔒 Sécurité v2.2.0+ 
+
+✅ **Audit de sécurité complet :**
+- Protection SQL injection, CSRF, XSS
+- Validation stricte des entrées
+- Contrôles d'accès granulaires
+- **Score de sécurité :** 9/10 - Production ready 

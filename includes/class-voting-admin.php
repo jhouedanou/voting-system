@@ -83,6 +83,15 @@ class VotingSystem_Admin {
             'voting-debug',
             array($this, 'admin_debug')
         );
+        
+        add_submenu_page(
+            'voting-system',
+            __('ADPN 2025', 'voting-system'),
+            __('🏆 ADPN 2025', 'voting-system'),
+            'manage_options',
+            'voting-adpn',
+            array($this, 'admin_adpn')
+        );
     }
     
     /**
@@ -221,6 +230,13 @@ class VotingSystem_Admin {
      */
     public function admin_debug() {
         include VOTING_SYSTEM_PLUGIN_PATH . 'admin/views/debug.php';
+    }
+    
+    /**
+     * Page d'administration ADPN 2025
+     */
+    public function admin_adpn() {
+        include VOTING_SYSTEM_PLUGIN_PATH . 'admin/views/adpn.php';
     }
     
     /**

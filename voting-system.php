@@ -1,8 +1,8 @@
 <?php
 /**
  * Plugin Name: Système de Vote - Awards & Concours
- * Description: Système complet de vote pour awards et concours photo avec gestion backend et frontend - Version sécurisée
- * Version: 2.2.0
+ * Description: Système complet de vote pour awards et concours photo avec gestion backend et frontend - Version sécurisée - ADPN 2025 Ready
+ * Version: 2.5.0
  * Author: Jean Luc Houedanou
  * Author URI: mailto:jeanluc@houedanou.com
  * Text Domain: voting-system
@@ -21,7 +21,7 @@ if (!defined('ABSPATH')) {
 }
 
 // Définition des constantes
-define('VOTING_SYSTEM_VERSION', '2.2.0');
+define('VOTING_SYSTEM_VERSION', '2.5.0');
 define('VOTING_SYSTEM_PLUGIN_URL', plugin_dir_url(__FILE__));
 define('VOTING_SYSTEM_PLUGIN_PATH', plugin_dir_path(__FILE__));
 
@@ -49,11 +49,13 @@ class VotingSystem {
         require_once VOTING_SYSTEM_PLUGIN_PATH . 'includes/class-voting-frontend.php';
         require_once VOTING_SYSTEM_PLUGIN_PATH . 'includes/class-voting-database.php';
         require_once VOTING_SYSTEM_PLUGIN_PATH . 'includes/class-voting-ajax.php';
+        require_once VOTING_SYSTEM_PLUGIN_PATH . 'includes/class-voting-adpn.php';
         
         // Initialiser les classes
         new VotingSystem_Admin();
         new VotingSystem_Frontend();
         new VotingSystem_Ajax();
+        new VotingSystem_ADPN();
         
         // Enregistrer les shortcodes
         add_shortcode('voting_system', array($this, 'voting_system_shortcode'));
@@ -115,13 +117,68 @@ class VotingSystem {
      */
     private function upgrade_database($from_version) {
         require_once VOTING_SYSTEM_PLUGIN_PATH . 'includes/class-voting-database.php';
+        require_once VOTING_SYSTEM_PLUGIN_PATH . 'includes/class-voting-adpn.php';
+        
         $database = new VotingSystem_Database();
+        $adpn = new VotingSystem_ADPN();
         
         // Recréer les tables pour s'assurer qu'elles sont à jour
         $database->create_tables();
         
+        // Installation ADPN pour les versions >= 2.5.0
+        if (version_compare($from_version, '2.5.0', '<')) {
+            $this->install_adpn_features($adpn);
+        }
+        
         // Log de la mise à jour
         error_log("Voting System: Mise à jour de la version {$from_version} vers " . VOTING_SYSTEM_VERSION);
+    }
+    
+    /**
+     * Installation des fonctionnalités ADPN
+     */
+    private function install_adpn_features($adpn_instance) {
+        // Installer les catégories ADPN
+        $installed_categories = $adpn_instance->install_adpn_categories();
+        
+        if (!empty($installed_categories)) {
+            // Créer une page dédiée ADPN
+            $this->create_adpn_page();
+            
+            // Log de l'installation ADPN
+            error_log("Voting System ADPN: " . count($installed_categories) . " catégories ADPN installées");
+            
+            // Trigger un hook pour d'autres plugins/thèmes
+            do_action('voting_system_adpn_installed', $installed_categories);
+        }
+    }
+    
+    /**
+     * Créer la page ADPN
+     */
+    private function create_adpn_page() {
+        // Vérifier si la page ADPN existe déjà
+        if (get_page_by_path('awards-adpn-2025')) {
+            return;
+        }
+        
+        $page_content = '[adpn_awards type="all" columns="3"]
+        
+<div style="text-align: center; margin-top: 2rem; padding: 2rem; background: #f8f9fa; border-radius: 10px;">
+<h3>À propos des Awards ADPN 2025</h3>
+<p><strong>Thème:</strong> « Civilisation numérique : bâtir une Afrique souveraine, innovante et solidaire »</p>
+<p>Les Awards du Digital et de la Presse Numérique (ADPN) constituent une initiative panafricaine de célébration, de valorisation et de professionnalisation des acteurs du numérique, de l\'information en ligne et de l\'innovation technologique sur le continent.</p>
+<p><em>Organisés chaque année à Abidjan par la Plate-forme de la Presse Numérique de Côte d\'Ivoire (PNCI)</em></p>
+</div>';
+
+        wp_insert_post(array(
+            'post_title' => 'Awards ADPN 2025',
+            'post_content' => $page_content,
+            'post_status' => 'publish',
+            'post_type' => 'page',
+            'post_name' => 'awards-adpn-2025',
+            'post_excerpt' => 'Votez pour les Awards du Digital et de la Presse Numérique 2025'
+        ));
     }
     
     /**

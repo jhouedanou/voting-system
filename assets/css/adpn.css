@@ -1,0 +1,351 @@
+/**
+ * Styles spécifiques pour les Awards ADPN 2025
+ */
+
+/* Variables CSS pour ADPN */
+:root {
+    --adpn-primary: #ff6b35;    /* Orange ADPN */
+    --adpn-secondary: #004643;   /* Vert foncé */
+    --adpn-accent: #f9bc60;      /* Jaune doré */
+    --adpn-success: #00b4d8;     /* Bleu ciel */
+    --adpn-dark: #001e1d;        /* Noir verdâtre */
+    --adpn-light: #f7f9fa;       /* Blanc cassé */
+    --adpn-gradient: linear-gradient(135deg, var(--adpn-primary) 0%, var(--adpn-secondary) 100%);
+    --adpn-shadow: 0 10px 30px rgba(255, 107, 53, 0.2);
+}
+
+/* Container principal ADPN */
+.adpn-awards-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Header ADPN */
+.adpn-header {
+    text-align: center;
+    margin-bottom: 3rem;
+    padding: 2rem 0;
+    background: var(--adpn-gradient);
+    color: white;
+    border-radius: 20px;
+    position: relative;
+    overflow: hidden;
+}
+
+.adpn-header::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain" x="0" y="0" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="25" cy="25" r="1" fill="rgba(255,255,255,0.1)"/><circle cx="75" cy="75" r="1" fill="rgba(255,255,255,0.1)"/></pattern></defs><rect x="0" y="0" width="100" height="100" fill="url(%23grain)"/></svg>');
+    animation: grain-animation 20s linear infinite;
+    opacity: 0.3;
+}
+
+@keyframes grain-animation {
+    0% { transform: translateX(-50px) translateY(-50px); }
+    100% { transform: translateX(50px) translateY(50px); }
+}
+
+.adpn-title {
+    font-size: 2.5rem;
+    font-weight: 800;
+    margin: 0 0 1rem 0;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+    position: relative;
+    z-index: 1;
+}
+
+.adpn-subtitle {
+    font-size: 1.2rem;
+    font-weight: 300;
+    margin: 0;
+    opacity: 0.9;
+    font-style: italic;
+    position: relative;
+    z-index: 1;
+}
+
+/* Grille des catégories ADPN */
+.adpn-categories-grid {
+    display: grid;
+    gap: 2rem;
+    margin-bottom: 2rem;
+}
+
+.adpn-categories-grid.columns-1 { grid-template-columns: 1fr; }
+.adpn-categories-grid.columns-2 { grid-template-columns: repeat(2, 1fr); }
+.adpn-categories-grid.columns-3 { grid-template-columns: repeat(3, 1fr); }
+.adpn-categories-grid.columns-4 { grid-template-columns: repeat(4, 1fr); }
+
+/* Cartes de catégories ADPN */
+.adpn-category-card {
+    background: white;
+    border-radius: 15px;
+    box-shadow: var(--adpn-shadow);
+    overflow: hidden;
+    transition: all 0.3s ease;
+    position: relative;
+    border: 2px solid transparent;
+}
+
+.adpn-category-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 40px rgba(255, 107, 53, 0.3);
+    border-color: var(--adpn-primary);
+}
+
+.adpn-category-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: var(--adpn-gradient);
+}
+
+/* Header de carte */
+.adpn-card-header {
+    padding: 1.5rem 1.5rem 1rem;
+    background: linear-gradient(145deg, #ffffff 0%, #f8f9fa 100%);
+}
+
+.adpn-category-name {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--adpn-secondary);
+    margin: 0;
+    line-height: 1.3;
+}
+
+/* Corps de carte */
+.adpn-card-body {
+    padding: 1rem 1.5rem;
+}
+
+.adpn-category-description {
+    color: #666;
+    font-size: 0.95rem;
+    line-height: 1.5;
+    margin: 0 0 1rem 0;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+/* Statistiques de catégorie */
+.adpn-category-stats {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.5rem 0;
+    border-top: 1px solid #eee;
+}
+
+.adpn-candidates-count,
+.adpn-votes-count {
+    display: flex;
+    align-items: center;
+    font-size: 0.9rem;
+    color: var(--adpn-secondary);
+    font-weight: 600;
+}
+
+.adpn-candidates-count::before {
+    content: '👥';
+    margin-right: 0.5rem;
+}
+
+.adpn-votes-count::before {
+    content: '🗳️';
+    margin-right: 0.5rem;
+}
+
+/* Footer de carte */
+.adpn-card-footer {
+    padding: 1rem 1.5rem 1.5rem;
+    text-align: center;
+}
+
+.adpn-vote-btn {
+    background: var(--adpn-gradient);
+    color: white;
+    border: none;
+    padding: 0.75rem 2rem;
+    border-radius: 25px;
+    font-weight: 600;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    width: 100%;
+    max-width: 200px;
+}
+
+.adpn-vote-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 5px 15px rgba(255, 107, 53, 0.4);
+}
+
+.adpn-vote-btn:active {
+    transform: scale(0.98);
+}
+
+/* Message no categories */
+.adpn-no-categories {
+    text-align: center;
+    font-size: 1.1rem;
+    color: #666;
+    margin: 2rem 0;
+    padding: 2rem;
+    background: #f8f9fa;
+    border-radius: 10px;
+}
+
+/* Types de catégories avec couleurs distinctes */
+.adpn-category-card[data-category-type="presse"] .adpn-card-header {
+    background: linear-gradient(145deg, #fff5f2 0%, #ffe8e1 100%);
+}
+
+.adpn-category-card[data-category-type="contenu"] .adpn-card-header {
+    background: linear-gradient(145deg, #f0f9ff 0%, #e0f2fe 100%);
+}
+
+.adpn-category-card[data-category-type="digital"] .adpn-card-header {
+    background: linear-gradient(145deg, #f0fdf4 0%, #dcfce7 100%);
+}
+
+.adpn-category-card[data-category-type="ia_cyber"] .adpn-card-header {
+    background: linear-gradient(145deg, #faf5ff 0%, #f3e8ff 100%);
+}
+
+.adpn-category-card[data-category-type="social"] .adpn-card-header {
+    background: linear-gradient(145deg, #fefce8 0%, #fef3c7 100%);
+}
+
+.adpn-category-card[data-category-type="education"] .adpn-card-header {
+    background: linear-gradient(145deg, #fdf2f8 0%, #fce7f3 100%);
+}
+
+/* Badges pour les prix spéciaux */
+.adpn-special-award {
+    position: relative;
+}
+
+.adpn-special-award::after {
+    content: '⭐';
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    font-size: 1.5rem;
+    animation: star-pulse 2s ease-in-out infinite;
+}
+
+@keyframes star-pulse {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.1); opacity: 0.8; }
+}
+
+/* Vote public indicator */
+.adpn-public-vote {
+    position: relative;
+}
+
+.adpn-public-vote .adpn-category-name::after {
+    content: '👥 Vote Public';
+    display: block;
+    font-size: 0.8rem;
+    color: var(--adpn-primary);
+    font-weight: 500;
+    margin-top: 0.5rem;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .adpn-awards-container {
+        padding: 1rem;
+    }
+    
+    .adpn-title {
+        font-size: 2rem;
+    }
+    
+    .adpn-categories-grid.columns-2,
+    .adpn-categories-grid.columns-3,
+    .adpn-categories-grid.columns-4 {
+        grid-template-columns: 1fr;
+    }
+    
+    .adpn-category-card {
+        margin-bottom: 1rem;
+    }
+    
+    .adpn-category-stats {
+        flex-direction: column;
+        gap: 0.5rem;
+        align-items: flex-start;
+    }
+}
+
+@media (max-width: 480px) {
+    .adpn-title {
+        font-size: 1.5rem;
+    }
+    
+    .adpn-subtitle {
+        font-size: 1rem;
+    }
+    
+    .adpn-card-header,
+    .adpn-card-body,
+    .adpn-card-footer {
+        padding-left: 1rem;
+        padding-right: 1rem;
+    }
+}
+
+/* Animation d'entrée */
+.adpn-category-card {
+    animation: fade-in-up 0.6s ease-out forwards;
+    opacity: 0;
+    transform: translateY(20px);
+}
+
+.adpn-category-card:nth-child(1) { animation-delay: 0.1s; }
+.adpn-category-card:nth-child(2) { animation-delay: 0.2s; }
+.adpn-category-card:nth-child(3) { animation-delay: 0.3s; }
+.adpn-category-card:nth-child(4) { animation-delay: 0.4s; }
+.adpn-category-card:nth-child(5) { animation-delay: 0.5s; }
+.adpn-category-card:nth-child(6) { animation-delay: 0.6s; }
+
+@keyframes fade-in-up {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Print styles */
+@media print {
+    .adpn-awards-container {
+        max-width: none;
+        padding: 0;
+    }
+    
+    .adpn-category-card {
+        break-inside: avoid;
+        box-shadow: none;
+        border: 1px solid #ccc;
+    }
+    
+    .adpn-vote-btn {
+        display: none;
+    }
+}
